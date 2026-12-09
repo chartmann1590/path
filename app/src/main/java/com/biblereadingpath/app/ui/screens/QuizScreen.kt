@@ -32,7 +32,8 @@ fun QuizScreen(
     viewModel: QuizViewModel,
     book: String,
     chapter: Int,
-    onBack: () -> Unit
+    onBack: () -> Unit,
+    onReport: () -> Unit = {}
 ) {
     // Access state directly from ViewModel
     val state = viewModel.state
@@ -44,6 +45,12 @@ fun QuizScreen(
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(Icons.Default.ArrowBack, contentDescription = "Back")
+                    }
+                },
+                actions = {
+                    // AI-made quiz questions can be reported as offensive or wrong.
+                    TextButton(onClick = onReport) {
+                        Text("Report")
                     }
                 }
             )

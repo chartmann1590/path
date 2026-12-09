@@ -35,32 +35,19 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // Initialize AdMob
-        MobileAds.initialize(this) {}
-
         // Initialize user preferences for rewards
         val userPreferences = UserPreferences(this)
 
-        // Initialize interstitial ad manager
-        // Note: MobileAds.initialize is synchronous, so we can create the manager immediately
-        interstitialAdManagerState.value = AdMobInterstitialManager(
-            activity = this,
-            adUnitId = BuildConfig.ADMOB_INTERSTITIAL_AD_UNIT_ID,
-            triggerProbability = 0.30f, // 30% chance to show ad
-            userPreferences = userPreferences
-        )
-
-        // Initialize rewarded ad manager
-        rewardedAdManagerState.value = AdMobRewardedManager(
-            activity = this,
-            adUnitId = BuildConfig.ADMOB_REWARDED_AD_UNIT_ID,
-            onAdRewarded = { credits ->
-                // Grant credits to user
-                CoroutineScope(Dispatchers.IO).launch {
-                    userPreferences.addCredits(credits)
-                }
+        // Ads start only after Google's consent flow allows them.
+        com.biblereadingpath.app.ui.components.AdConsent.gather(this) {
+            MobileAds.initialize(applicationContext) {
+                com.biblereadingpath.app.ui.components.AdsGate.markReady()
+                startAdManagers(userPreferences)
             }
-        )
+        }
+        if (com.biblereadingpath.app.ui.components.AdsGate.ready.value) {
+            startAdManagers(userPreferences)
+        }
 
         // Check if we came from a notification
         navigationBook = intent?.getStringExtra("navigate_to_book")
@@ -81,6 +68,29 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+    }
+
+    private fun startAdManagers(userPreferences: UserPreferences) {
+        if (interstitialAdManagerState.value != null) return
+        interstitialAdManagerState.value = AdMobInterstitialManager(
+            activity = this,
+            adUnitId = BuildConfig.ADMOB_INTERSTITIAL_AD_UNIT_ID,
+            triggerProbability = 0.30f, // 30% chance to show ad
+            userPreferences = userPreferences
+        )
+
+        // Initialize rewarded ad manager
+        rewardedAdManagerState.value = AdMobRewardedManager(
+            activity = this,
+            adUnitId = BuildConfig.ADMOB_REWARDED_AD_UNIT_ID,
+            onAdRewarded = { credits ->
+                // Grant credits to user
+                CoroutineScope(Dispatchers.IO).launch {
+                    userPreferences.addCredits(credits)
+                }
+            }
+        )
+
     }
 
     override fun onNewIntent(intent: android.content.Intent?) {

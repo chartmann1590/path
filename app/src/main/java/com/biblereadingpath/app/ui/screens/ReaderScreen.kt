@@ -540,7 +540,6 @@ fun ReaderScreen(
                                 showCelebration = true
                                 HapticFeedback.success(context)
                                 triggerAchievementChecks()
-                                interstitialAdManager?.tryShowAd()
                                 (context as? Activity)?.let { activity ->
                                     reviewPromptScope.launch { ReviewPrompter.maybeRequestReview(activity) }
                                 }

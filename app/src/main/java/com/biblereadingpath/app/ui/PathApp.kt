@@ -1,6 +1,9 @@
 ﻿package com.biblereadingpath.app.ui
 
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
+import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.windowInsetsPadding
@@ -87,17 +90,7 @@ fun PathApp(
     val previousRouteState = remember { mutableStateOf<String?>(null) }
     var previousRoute by previousRouteState
     
-    // Trigger random ad on navigation (except when navigating to Reader screen)
-    LaunchedEffect(currentRoute) {
-        if (currentRoute != null && currentRoute != previousRoute && 
-            currentRoute != Screen.Reader.route && 
-            !currentRoute.startsWith("reader/")) {
-            // Small delay to ensure screen is visible before showing ad
-            kotlinx.coroutines.delay(500)
-            interstitialAdManager?.tryShowAd()
-        }
-        previousRoute = currentRoute
-    }
+    // Full-screen ads show only after a finished chapter, never on navigation.
 
     Scaffold(
         bottomBar = {
@@ -112,9 +105,9 @@ fun PathApp(
                 currentRoute != Screen.StudyPlans.route) {
                 Column {
                     // Add padding to ensure ad is above system navigation bar
-                    AdMobBanner(
-                        modifier = Modifier.windowInsetsPadding(WindowInsets.navigationBars)
-                    )
+                    AdMobBanner()
+                    // Keep space between the ad and the navigation buttons.
+                    Spacer(modifier = Modifier.height(8.dp))
                     NavigationBar {
                         NavigationBarItem(
                             icon = { Icon(Icons.Default.Home, contentDescription = null) },
@@ -122,7 +115,6 @@ fun PathApp(
                             selected = currentRoute == Screen.Home.route,
                             onClick = { 
                                 navController.navigate(Screen.Home.route)
-                                interstitialAdManager?.tryShowAd()
                             }
                         )
                         NavigationBarItem(
@@ -131,7 +123,6 @@ fun PathApp(
                             selected = currentRoute == Screen.Search.route,
                             onClick = { 
                                 navController.navigate(Screen.Search.route)
-                                interstitialAdManager?.tryShowAd()
                             }
                         )
                         NavigationBarItem(
@@ -140,7 +131,6 @@ fun PathApp(
                             selected = currentRoute == Screen.StudyPlans.route,
                             onClick = {
                                 navController.navigate(Screen.StudyPlans.route)
-                                interstitialAdManager?.tryShowAd()
                             }
                         )
                         NavigationBarItem(
@@ -149,7 +139,6 @@ fun PathApp(
                             selected = currentRoute == Screen.Favorites.route,
                             onClick = {
                                 navController.navigate(Screen.Favorites.route)
-                                interstitialAdManager?.tryShowAd()
                             }
                         )
                         NavigationBarItem(
@@ -158,7 +147,6 @@ fun PathApp(
                             selected = currentRoute == Screen.Rewards.route,
                             onClick = {
                                 navController.navigate(Screen.Rewards.route)
-                                interstitialAdManager?.tryShowAd()
                             }
                         )
                         NavigationBarItem(
@@ -167,7 +155,6 @@ fun PathApp(
                             selected = currentRoute == Screen.Settings.route,
                             onClick = {
                                 navController.navigate(Screen.Settings.route)
-                                interstitialAdManager?.tryShowAd()
                             }
                         )
                     }
@@ -389,7 +376,8 @@ fun PathApp(
                     },
                     book = book,
                     chapter = chapter,
-                    onBack = { navController.popBackStack() }
+                    onBack = { navController.popBackStack() },
+                    onReport = { navController.navigate(Screen.Feedback.route) }
                 )
             }
         }

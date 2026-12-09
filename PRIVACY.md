@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Last Updated**: December 2025
+**Last Updated**: December 9, 2026
 
 ## Introduction
 
@@ -44,7 +44,11 @@ Path displays **Google AdMob advertisements** to support app development. AdMob 
 - **Device Information**: Device type, operating system version
 - **Ad Interaction Data**: Whether ads were viewed or clicked
 
-AdMob uses this information to show relevant ads and measure ad performance. You can opt out of personalized ads in your device's Google account settings.
+AdMob uses this information to show relevant ads and measure ad performance. Path shows banner ads on some screens, an occasional full-screen ad after you finish a chapter, and optional reward ads you choose to watch. Where the law requires it (for example in the EEA, UK and Switzerland), Path asks for your consent through Google's consent form before any ad loads, and you can change your choice any time under Settings, Ad privacy choices. You can also opt out of personalized ads in your device's Google account settings.
+
+### Problem reports (optional)
+
+If you send a report from the Feedback screen, or report an AI-made quiz, the title, description, any screenshot you attach and, if you choose, basic device diagnostics are posted as a public issue on the Path GitHub repository, where anyone can read them. Please don't include personal details in a report.
 
 ### Information We Don't Collect
 
@@ -141,7 +145,7 @@ Since all data is stored locally on your device:
 
 ## Children's Privacy
 
-Path is designed to be safe for users of all ages. While we collect anonymous analytics data and display ads, we do not collect personal identification information. For users under 13 (or applicable age in your jurisdiction), we recommend parental supervision when using apps with advertising. We comply with applicable children's privacy regulations including COPPA.
+Path is intended for adults and is not directed at children. We do not knowingly collect personal information from children under 13. If you believe a child has provided personal information through the app, contact us and we will help remove it.
 
 ## Changes to This Privacy Policy
 

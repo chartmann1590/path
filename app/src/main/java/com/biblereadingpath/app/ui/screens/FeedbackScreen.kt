@@ -297,26 +297,9 @@ private fun ReportDialog(
                     )
                 }
 
-                OutlinedTextField(
-                    value = name,
-                    onValueChange = { name = it },
-                    label = { Text("Name (optional)") },
-                    modifier = Modifier.fillMaxWidth(),
-                    singleLine = true,
-                    enabled = !isSubmitting
-                )
-
-                OutlinedTextField(
-                    value = email,
-                    onValueChange = { email = it },
-                    label = { Text("Email (optional)") },
-                    modifier = Modifier.fillMaxWidth(),
-                    singleLine = true,
-                    keyboardOptions = KeyboardOptions(
-                        keyboardType = androidx.compose.ui.text.input.KeyboardType.Email,
-                        imeAction = ImeAction.Done
-                    ),
-                    enabled = !isSubmitting
+                Text(
+                    text = "Reports are posted publicly on GitHub. Please don't include your name, email or other personal details.",
+                    style = MaterialTheme.typography.bodySmall
                 )
 
                 Row(

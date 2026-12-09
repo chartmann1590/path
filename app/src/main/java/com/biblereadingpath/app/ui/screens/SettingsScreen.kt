@@ -749,6 +749,20 @@ fun SettingsScreen(
                 onNavigateToFeedback()
             }
         )
+
+        val privacyContext = androidx.compose.ui.platform.LocalContext.current
+        if (com.biblereadingpath.app.ui.components.AdConsent.isPrivacyOptionsRequired(privacyContext)) {
+            Divider(modifier = Modifier.padding(vertical = 16.dp))
+            ListItem(
+                headlineContent = { Text("Ad privacy choices") },
+                supportingContent = { Text("Change your ad consent choices") },
+                modifier = Modifier.clickable {
+                    (privacyContext as? android.app.Activity)?.let {
+                        com.biblereadingpath.app.ui.components.AdConsent.showPrivacyOptions(it)
+                    }
+                }
+            )
+        }
     }
 }
 

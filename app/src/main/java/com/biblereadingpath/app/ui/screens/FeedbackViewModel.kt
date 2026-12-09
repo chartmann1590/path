@@ -107,11 +107,6 @@ class FeedbackViewModel(context: Context) : ViewModel() {
                     appendLine("## Description")
                     appendLine()
                     appendLine(description)
-                    appendLine()
-                    appendLine("## Contact Info")
-                    appendLine()
-                    appendLine("- Name: ${if (name.isBlank()) "Not provided" else name}")
-                    appendLine("- Email: ${if (email.isBlank()) "Not provided" else email}")
                 }
 
                 // Upload image first if attached
